@@ -5,9 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yuki Teramoto | Portfolio Dashboard</title>
 <meta name="description" content="武蔵野大学データサイエンス学部 寺本祐希のポートフォリオ。データサイエンスで世の中をよくすることを目指しています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2322d3ee'/><stop offset='1' stop-color='%235ea2ff'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><text x='32' y='43' font-family='monospace' font-size='26' font-weight='bold' text-anchor='middle' fill='%2306121f'>YT</text></svg>">
+<meta property="og:title" content="Yuki Teramoto | Portfolio Dashboard">
+<meta property="og:description" content="武蔵野大学データサイエンス学部 寺本祐希のポートフォリオ。データサイエンスで世の中をよくすることを目指しています。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://teramoto1127.github.io/portfolio/">
+<meta property="og:image" content="https://teramoto1127.github.io/portfolio/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div id="splash" class="splash" aria-hidden="true">
+  <p class="splash-text">loading portfolio.db</p>
+  <div class="splash-bar"><span></span></div>
+</div>
 
 <aside class="sidebar">
   <div class="side-profile">
@@ -27,6 +42,7 @@
   </nav>
   <div class="side-foot">
     <button id="theme-toggle" class="theme-btn" type="button">THEME: DARK</button>
+    <button id="palette-open" class="theme-btn" type="button">SEARCH — Ctrl K</button>
     <a class="side-github" href="https://github.com/Teramoto1127" target="_blank" rel="noopener">GitHub — Teramoto1127 ↗</a>
   </div>
 </aside>
@@ -153,6 +169,40 @@
         <div class="chart-scale"><span></span><span class="scale-nums"><span>0</span><span>50</span><span>100</span></span><span></span></div>
       </div>
     </div>
+
+    <div class="radar-wrap">
+      <h3 class="chart-title">SKILL_RADAR</h3>
+      <svg class="radar-svg" viewBox="0 0 320 300" role="img" aria-label="スキルレーダーチャート">
+        <g class="radar-grid">
+          <polygon points="160,40 255,95 255,205 160,260 65,205 65,95"/>
+          <polygon points="160,68 231,109 231,191 160,233 89,191 89,109"/>
+          <polygon points="160,95 208,123 208,178 160,205 112,178 112,123"/>
+          <polygon points="160,123 184,136 184,164 160,178 136,164 136,136"/>
+        </g>
+        <g class="radar-axis">
+          <line x1="160" y1="150" x2="160" y2="40"/>
+          <line x1="160" y1="150" x2="255" y2="95"/>
+          <line x1="160" y1="150" x2="255" y2="205"/>
+          <line x1="160" y1="150" x2="160" y2="260"/>
+          <line x1="160" y1="150" x2="65" y2="205"/>
+          <line x1="160" y1="150" x2="65" y2="95"/>
+        </g>
+        <polygon class="radar-data" points="160,84 217,117 217,183 160,216 103,183 84,106"/>
+        <g class="radar-dots">
+          <circle cx="160" cy="84" r="3.5"/><circle cx="217" cy="117" r="3.5"/>
+          <circle cx="217" cy="183" r="3.5"/><circle cx="160" cy="216" r="3.5"/>
+          <circle cx="103" cy="183" r="3.5"/><circle cx="84" cy="106" r="3.5"/>
+        </g>
+        <g class="radar-labels">
+          <text x="160" y="26" text-anchor="middle">Python（可視化）60</text>
+          <text x="263" y="92" text-anchor="start">データ処理 60</text>
+          <text x="263" y="212" text-anchor="start">PHP 60</text>
+          <text x="160" y="282" text-anchor="middle">React 60</text>
+          <text x="57" y="212" text-anchor="end">PostgreSQL 60</text>
+          <text x="57" y="92" text-anchor="end">Supabase 80</text>
+        </g>
+      </svg>
+    </div>
   </section>
 
   <!-- Works -->
@@ -175,6 +225,7 @@
     <div class="works-grid" id="works-grid">
 
       <article class="work-card" data-tags="Python データ可視化">
+        <div class="work-cover cv-1"><span class="cover-code">MD1</span><span class="cover-id">OP-01</span></div>
         <div class="work-top"><span class="work-id">OP-01</span><span class="tag">Python</span><span class="tag">データ可視化</span></div>
         <h3>MD1最終課題</h3>
         <p>VS CodeでPythonを使い、データの可視化プログラムを作成した最終課題です。</p>
@@ -182,6 +233,7 @@
       </article>
 
       <article class="work-card" data-tags="データサイエンス">
+        <div class="work-cover cv-2"><span class="cover-code">MD2</span><span class="cover-id">OP-02</span></div>
         <div class="work-top"><span class="work-id">OP-02</span><span class="tag">データサイエンス</span></div>
         <h3>MD2最終課題</h3>
         <p>MD2の最終課題として制作した作品です。</p>
@@ -189,6 +241,7 @@
       </article>
 
       <article class="work-card" data-tags="データベース">
+        <div class="work-cover cv-3"><span class="cover-code">DB</span><span class="cover-id">OP-03</span></div>
         <div class="work-top"><span class="work-id">OP-03</span><span class="tag">データベース</span></div>
         <h3>車の修理時期を求めるデータベース</h3>
         <p>車の修理時期をデータから求めるデータベースの作品です。</p>
@@ -196,6 +249,7 @@
       </article>
 
       <article class="work-card" data-tags="未来創造プロジェクト 1年次作品">
+        <div class="work-cover cv-4"><span class="cover-code">DARTS</span><span class="cover-id">OP-04</span></div>
         <div class="work-top"><span class="work-id">OP-04</span><span class="tag">未来創造プロジェクト</span><span class="tag">1年次作品</span></div>
         <h3>Darts AI Pro</h3>
         <p>未来創造プロジェクトで制作した1年次の作品です。</p>
@@ -203,6 +257,7 @@
       </article>
 
       <article class="work-card" data-tags="学内ハッカソン">
+        <div class="work-cover cv-5"><span class="cover-code">SETLIST</span><span class="cover-id">OP-05</span></div>
         <div class="work-top"><span class="work-id">OP-05</span><span class="tag">学内ハッカソン</span></div>
         <h3>SETLIST LOG</h3>
         <p>学内ハッカソンで制作した成果物です。</p>
@@ -210,6 +265,7 @@
       </article>
 
       <article class="work-card" data-tags="ゼミ成果物">
+        <div class="work-cover cv-6"><span class="cover-code">EDU</span><span class="cover-id">OP-06</span></div>
         <div class="work-top"><span class="work-id">OP-06</span><span class="tag">ゼミ成果物</span></div>
         <h3>EDUCATION SYSTEM</h3>
         <p>ゼミで制作した成果物です。</p>
@@ -217,6 +273,7 @@
       </article>
 
       <article class="work-card" data-tags="ゼミ成果物">
+        <div class="work-cover cv-7"><span class="cover-code">SPA</span><span class="cover-id">OP-07</span></div>
         <div class="work-top"><span class="work-id">OP-07</span><span class="tag">ゼミ成果物</span></div>
         <h3>ととのい黄金比</h3>
         <p>ゼミで制作した成果物です。</p>
@@ -268,6 +325,13 @@
 <footer class="site-footer">
   <p>© <span id="year">2026</span> Yuki Teramoto <span class="footer-sep">/</span> <span class="mono">portfolio.db — rendered in your browser</span></p>
 </footer>
+</div>
+
+<div id="palette" class="palette-overlay" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="検索ジャンプ">
+    <input id="palette-input" type="text" placeholder="セクションや作品を検索…（Escで閉じる）" autocomplete="off">
+    <ul id="palette-list" class="palette-list"></ul>
+  </div>
 </div>
 
 <script src="app.js"></script>
