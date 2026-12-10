@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,49 +9,72 @@
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="logo" href="#top"><span class="logo-mark">YT</span> portfolio<wbr>.db</a>
-    <nav class="nav">
-      <a href="#about">About</a>
-      <a href="#goal">Goal</a>
-      <a href="#skills">Skills</a>
-      <a href="#works">Works</a>
-      <a href="#life">Job &amp; Hobby</a>
-      <a href="#links">Links</a>
-    </nav>
-    <span class="status"><span class="status-dot"></span>ONLINE</span>
+<aside class="sidebar">
+  <div class="side-profile">
+    <div class="side-avatar">YT</div>
+    <p class="side-name">寺本 祐希</p>
+    <p class="side-affil">武蔵野大学<br>データサイエンス学部</p>
+    <p class="side-status"><span class="status-dot"></span>ONLINE</p>
   </div>
-</header>
+  <nav class="side-nav">
+    <a href="#top"><span class="nav-no">00</span>Overview</a>
+    <a href="#about"><span class="nav-no">01</span>About</a>
+    <a href="#goal"><span class="nav-no">02</span>Goal</a>
+    <a href="#skills"><span class="nav-no">03</span>Skills</a>
+    <a href="#works"><span class="nav-no">04</span>Works</a>
+    <a href="#life"><span class="nav-no">05</span>Job &amp; Hobby</a>
+    <a href="#links"><span class="nav-no">06</span>Links</a>
+  </nav>
+  <div class="side-foot">
+    <button id="theme-toggle" class="theme-btn" type="button">THEME: DARK</button>
+    <a class="side-github" href="https://github.com/Teramoto1127" target="_blank" rel="noopener">GitHub — Teramoto1127 ↗</a>
+  </div>
+</aside>
 
+<div class="content">
 <main id="top" class="dashboard">
 
   <!-- Hero / summary -->
   <section class="panel hero reveal">
-    <div class="panel-head">
-      <span class="panel-label">PROFILE — SUMMARY</span>
-      <span class="panel-meta">musashino univ. / data science</span>
-    </div>
-    <h1 class="hero-name">寺本 祐希 <span class="hero-name-en">Yuki Teramoto</span></h1>
-    <p class="hero-affil">武蔵野大学 データサイエンス学部</p>
-    <p class="hero-tagline">世の中をよくするデータサイエンティストを目指しています。</p>
+    <svg class="hero-chart" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#22d3ee" stop-opacity="0.25"/>
+          <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,140 L75,118 L150,126 L225,92 L300,100 L375,66 L450,76 L525,40 L600,52 L600,170 L0,170 Z" fill="url(#areaGrad)"/>
+      <polyline class="chart-line" points="0,140 75,118 150,126 225,92 300,100 375,66 450,76 525,40 600,52" fill="none"/>
+      <circle class="chart-dot" cx="225" cy="92" r="4"/>
+      <circle class="chart-dot" cx="375" cy="66" r="4"/>
+      <circle class="chart-dot" cx="525" cy="40" r="4"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="panel-head">
+        <span class="panel-label">PROFILE — SUMMARY</span>
+        <span class="panel-meta">musashino univ. / data science</span>
+      </div>
+      <h1 class="hero-name">寺本 祐希 <span class="hero-name-en">Yuki Teramoto</span></h1>
+      <p class="hero-affil">武蔵野大学 データサイエンス学部</p>
+      <p class="hero-tagline">世の中をよくするデータサイエンティストを目指しています。</p>
 
-    <div class="kpi-row">
-      <div class="kpi">
-        <span class="kpi-value">7</span>
-        <span class="kpi-label">WORKS — 作品数</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-value">6</span>
-        <span class="kpi-label">SKILLS — スキル項目</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-value">80</span>
-        <span class="kpi-label">TOP SKILL — Supabase</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-value">2025.04</span>
-        <span class="kpi-label">JOB START — 児童館サポート</span>
+      <div class="kpi-row">
+        <div class="kpi">
+          <span class="kpi-value" data-count="7">0</span>
+          <span class="kpi-label">WORKS — 作品数</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value" data-count="6">0</span>
+          <span class="kpi-label">SKILLS — スキル項目</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value" data-count="80">0</span>
+          <span class="kpi-label">TOP SKILL — Supabase</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-value">2025.04</span>
+          <span class="kpi-label">JOB START — 児童館サポート</span>
+        </div>
       </div>
     </div>
   </section>
@@ -136,53 +159,64 @@
   <section id="works" class="panel reveal">
     <div class="panel-head">
       <span class="panel-label">MY_OPUS — RECORDS</span>
-      <span class="panel-meta">7 rows</span>
+      <span class="panel-meta" id="works-count">7 rows</span>
     </div>
-    <div class="works-grid">
 
-      <article class="work-card">
+    <div class="filter-bar" role="group" aria-label="作品フィルター">
+      <button class="filter-btn active" type="button" data-filter="all">すべて <span class="f-count">7</span></button>
+      <button class="filter-btn" type="button" data-filter="ゼミ成果物">ゼミ成果物 <span class="f-count">2</span></button>
+      <button class="filter-btn" type="button" data-filter="学内ハッカソン">学内ハッカソン <span class="f-count">1</span></button>
+      <button class="filter-btn" type="button" data-filter="未来創造プロジェクト">未来創造プロジェクト <span class="f-count">1</span></button>
+      <button class="filter-btn" type="button" data-filter="データベース">データベース <span class="f-count">1</span></button>
+      <button class="filter-btn" type="button" data-filter="データサイエンス">データサイエンス <span class="f-count">1</span></button>
+      <button class="filter-btn" type="button" data-filter="Python">Python <span class="f-count">1</span></button>
+    </div>
+
+    <div class="works-grid" id="works-grid">
+
+      <article class="work-card" data-tags="Python データ可視化">
         <div class="work-top"><span class="work-id">OP-01</span><span class="tag">Python</span><span class="tag">データ可視化</span></div>
         <h3>MD1最終課題</h3>
         <p>VS CodeでPythonを使い、データの可視化プログラムを作成した最終課題です。</p>
         <a class="work-link" href="https://app.notion.com/p/MD1-217f9202086780c5a106d814b7e07c8a" target="_blank" rel="noopener">作品ページを見る →</a>
       </article>
 
-      <article class="work-card">
+      <article class="work-card" data-tags="データサイエンス">
         <div class="work-top"><span class="work-id">OP-02</span><span class="tag">データサイエンス</span></div>
         <h3>MD2最終課題</h3>
         <p>MD2の最終課題として制作した作品です。</p>
         <a class="work-link" href="https://app.notion.com/p/MD2-217f92020867804aa3b4eac51039b161" target="_blank" rel="noopener">作品ページを見る →</a>
       </article>
 
-      <article class="work-card">
+      <article class="work-card" data-tags="データベース">
         <div class="work-top"><span class="work-id">OP-03</span><span class="tag">データベース</span></div>
         <h3>車の修理時期を求めるデータベース</h3>
         <p>車の修理時期をデータから求めるデータベースの作品です。</p>
         <a class="work-link" href="https://www.notion.so/Db-23af9202086780d1b64aefeae04845aa" target="_blank" rel="noopener">作品ページを見る →</a>
       </article>
 
-      <article class="work-card">
+      <article class="work-card" data-tags="未来創造プロジェクト 1年次作品">
         <div class="work-top"><span class="work-id">OP-04</span><span class="tag">未来創造プロジェクト</span><span class="tag">1年次作品</span></div>
         <h3>Darts AI Pro</h3>
         <p>未来創造プロジェクトで制作した1年次の作品です。</p>
         <a class="work-link" href="https://docs.google.com/presentation/d/1PNIjRMbHS2WEqMt6MuftlgwsNYsPUYtzBdmxvx3oBlk/edit?usp=sharing" target="_blank" rel="noopener">スライドを見る →</a>
       </article>
 
-      <article class="work-card">
+      <article class="work-card" data-tags="学内ハッカソン">
         <div class="work-top"><span class="work-id">OP-05</span><span class="tag">学内ハッカソン</span></div>
         <h3>SETLIST LOG</h3>
         <p>学内ハッカソンで制作した成果物です。</p>
         <a class="work-link" href="https://docs.google.com/presentation/d/1PmzEX9kONYfilhYdvWbUlVaefHvhU7Jq_r6c_m13H5Q/edit?usp=sharing" target="_blank" rel="noopener">スライドを見る →</a>
       </article>
 
-      <article class="work-card">
+      <article class="work-card" data-tags="ゼミ成果物">
         <div class="work-top"><span class="work-id">OP-06</span><span class="tag">ゼミ成果物</span></div>
         <h3>EDUCATION SYSTEM</h3>
         <p>ゼミで制作した成果物です。</p>
         <a class="work-link" href="https://gms.gdl.jp/~yuki1127/test/index.php" target="_blank" rel="noopener">サイトを見る →</a>
       </article>
 
-      <article class="work-card">
+      <article class="work-card" data-tags="ゼミ成果物">
         <div class="work-top"><span class="work-id">OP-07</span><span class="tag">ゼミ成果物</span></div>
         <h3>ととのい黄金比</h3>
         <p>ゼミで制作した成果物です。</p>
@@ -234,6 +268,7 @@
 <footer class="site-footer">
   <p>© <span id="year">2026</span> Yuki Teramoto <span class="footer-sep">/</span> <span class="mono">portfolio.db — rendered in your browser</span></p>
 </footer>
+</div>
 
 <script src="app.js"></script>
 </body>

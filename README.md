@@ -5,8 +5,8 @@ Notionで公開していたポートフォリオをもとに、静的サイト�
 
 ## 構成
 
-- `index.html` — ページ本体（About / Goal / Skills / Works / Job & Hobby / Links）
-- `style.css` — デザイン（データダッシュボード風、レスポンシブ対応）
+- `index.html` — ページ本体（サイドバー付きダッシュボード構成。About / Goal / Skills / Works / Job & Hobby / Links）
+- `style.css` — デザイン（データダッシュボード風。ダーク/ライトテーマ、レスポンシブ対応）
 - `app.js` — スクロールアニメーション、スキルバー、年号の自動更新
 
 外部ライブラリやビルドは不要で、ファイルをそのまま開けば表示できます。
