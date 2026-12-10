@@ -329,23 +329,44 @@ button { font: inherit; }
   text-decoration: none;
   flex: none;
 }
+.work-cover::before {
+  /* グラフ用紙のようなグリッド */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.14) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.35));
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.35));
+}
 .work-cover::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 84% 14%, rgba(255,255,255,0.32), transparent 34%),
-    repeating-linear-gradient(45deg, rgba(255,255,255,0.07) 0 10px, transparent 10px 20px);
+    radial-gradient(circle at 84% 14%, rgba(255,255,255,0.30), transparent 34%),
+    linear-gradient(180deg, transparent 52%, rgba(0,0,0,0.38));
 }
+.cover-chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.work-card:hover .cover-chart { transform: scale(1.05); }
 .cover-code {
   position: relative;
   z-index: 1;
   font-family: var(--display);
   font-weight: 800;
-  font-size: 2.3rem;
-  letter-spacing: 0.01em;
+  font-size: 1.65rem;
+  letter-spacing: 0.04em;
   color: #fff;
   line-height: 1;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.45);
 }
 .cover-no {
   position: absolute;
